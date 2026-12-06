@@ -19,6 +19,18 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('home')
   const [selected, setSelected] = useState<Product | null>(null)
   const [sent, setSent] = useState(false)
+  const [builderFlower,setBuilderFlower]=useState('Розы')
+  const [builderCount,setBuilderCount]=useState(11)
+  const [builderWrap,setBuilderWrap]=useState('Матовая бумага')
+  const [builderGreen,setBuilderGreen]=useState(true)
+  const [builderCard,setBuilderCard]=useState(false)
+  const [builderName,setBuilderName]=useState('')
+  const [builderPhone,setBuilderPhone]=useState('')
+  const [builderDate,setBuilderDate]=useState('')
+  const [builderAddress,setBuilderAddress]=useState('')
+  const [builderWish,setBuilderWish]=useState('')
+  const builderMessage=encodeURIComponent('Здравствуйте! Хочу собрать букет в SHEVA FLOWER.\nЦветы: '+builderFlower+'\nКоличество: '+builderCount+'\nУпаковка: '+builderWrap+'\nЗелень: '+(builderGreen?'Да':'Нет')+'\nОткрытка: '+(builderCard?'Да':'Нет')+'\nИмя: '+builderName+'\nТелефон: '+builderPhone+'\nДата: '+(builderDate||'обсудим')+'\nДоставка: '+(builderAddress||'обсудим')+'\nПожелания: '+(builderWish||'нет')+'\nПодскажите стоимость и наличие, пожалуйста.')
+
   const visible = useMemo(() => filter === 'Все' ? products : products.filter(p => p.category === filter), [filter])
   const add = (id: number) => { setCart(v => [...v, id]); setSelected(null); setCartOpen(true) }
   const remove = (id: number) => setCart(v => { const i = v.indexOf(id); return i < 0 ? v : [...v.slice(0, i), ...v.slice(i + 1)] })
@@ -45,6 +57,19 @@ export default function App() {
         <div className="hero-copy"><div className="eyebrow"><span/> FLOWER BOUTIQUE · CRIMEA</div><h1>Красота,<br/>которую <i>чувствуют.</i></h1><p>Необычные букеты, выразительные сочетания и внимание к каждой детали. Чтобы впечатлить, порадовать или просто сказать: «я о тебе подумал».</p><div className="hero-actions"><a className="button dark" href="#catalog">Выбрать букет <ArrowUpRight size={17}/></a><a className="text-link" href="#about">Познакомиться <ArrowDown size={15}/></a></div><div className="hero-note"><span className="note-line"/>СОЗДАНО С ЛЮБОВЬЮ К ДЕТАЛЯМ</div></div>
         <div className="hero-visual"><div className="hero-image"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1400&q=90" alt="Нежный авторский букет цветов"/></div><div className="hero-stamp"><span>FLOWERS</span><Flower2 size={25}/><span>WITH LOVE</span></div><div className="image-caption">01 / THE ART OF FLOWERS</div></div>
         <div className="hero-index">S · F <span>EST. WITH LOVE</span></div>
+      </section>
+
+
+      <section className="builder-section" id="builder">
+        <div className="builder-heading"><div><div className="section-kicker">СОЗДАЙТЕ СВОЮ КОМПОЗИЦИЮ</div><h2>Соберите букет<br/><i>своими руками.</i></h2></div><p>Выберите цветы, настроение и детали. Флорист уточнит наличие и рассчитает итоговую стоимость.</p></div>
+        <div className="builder-layout"><div className="builder-controls">
+          <div className="builder-step"><span>01</span><div><h3>Какие цветы?</h3><div className="builder-options">{['Розы','Тюльпаны','Пионы','Сезонный микс'].map((v,i)=><button type="button" key={v} className={builderFlower===v?'builder-choice selected':'builder-choice'} onClick={()=>setBuilderFlower(v)}><i className={'flower-dot dot-'+i}/>{v}</button>)}</div></div></div>
+          <div className="builder-step"><span>02</span><div><h3>Количество стеблей</h3><div className="stem-counter"><button type="button" onClick={()=>setBuilderCount(v=>Math.max(3,v-1))}><Minus size={16}/></button><strong>{builderCount}</strong><button type="button" onClick={()=>setBuilderCount(v=>Math.min(51,v+1))}><Plus size={16}/></button><small>от 3 до 51</small></div></div></div>
+          <div className="builder-step"><span>03</span><div><h3>Упаковка</h3><div className="builder-options">{['Матовая бумага','Крафт','Тканевая лента','Без упаковки'].map((v,i)=><button type="button" key={v} className={builderWrap===v?'builder-choice selected':'builder-choice'} onClick={()=>setBuilderWrap(v)}><i className={'wrap-swatch swatch-'+i}/>{v}</button>)}</div></div></div>
+          <div className="builder-extras"><label><input type="checkbox" checked={builderGreen} onChange={e=>setBuilderGreen(e.target.checked)}/> Зелень</label><label><input type="checkbox" checked={builderCard} onChange={e=>setBuilderCard(e.target.checked)}/> Открытка</label></div>
+        </div>
+        <div className="bouquet-preview"><div className="preview-top"><span>ВАША КОМПОЗИЦИЯ</span><span>LIVE PREVIEW</span></div><div className={'bouquet-art flower-'+(['rose','tulip','peony','mix'][['Розы','Тюльпаны','Пионы','Сезонный микс'].indexOf(builderFlower)])}><div className="bouquet-stems">{Array.from({length:Math.min(builderCount,17)},(_,i)=><i key={i} style={{'--n':i,'--total':Math.min(builderCount,17)} as React.CSSProperties}/>)}</div><div className="bouquet-heads">{Array.from({length:Math.min(builderCount,17)},(_,i)=><i key={i} style={{'--n':i,'--total':Math.min(builderCount,17)} as React.CSSProperties}/>)}</div><div className="bouquet-paper"/>{builderGreen&&<div className="bouquet-leaves"/>}</div><div className="preview-details"><div><strong>{builderFlower}</strong><span>{builderCount} стеблей · {builderWrap.toLowerCase()}</span></div><span>{builderCard?'С открыткой':'Без открытки'}</span></div><div className="preview-price"><span>СТОИМОСТЬ</span><strong>Уточним у флориста</strong></div></div></div>
+        <div className="builder-order"><div className="builder-order-title"><span>ФИНАЛЬНЫЙ ШАГ</span><h3>Куда доставить<br/><i>ваши эмоции?</i></h3><p>Заявка откроется в Telegram уже с выбранным составом.</p></div><div className="builder-form"><input placeholder="Ваше имя" value={builderName} onChange={e=>setBuilderName(e.target.value)}/><input placeholder="Номер телефона" value={builderPhone} onChange={e=>setBuilderPhone(e.target.value)}/><input aria-label="Дата доставки" type="date" value={builderDate} onChange={e=>setBuilderDate(e.target.value)}/><input placeholder="Город и адрес доставки" value={builderAddress} onChange={e=>setBuilderAddress(e.target.value)}/><textarea placeholder="Пожелания к букету (необязательно)" value={builderWish} onChange={e=>setBuilderWish(e.target.value)}/><a className="button dark full" href={'https://t.me/sheva_flower007?text='+builderMessage} target="_blank" rel="noreferrer">Отправить заявку флористу <ArrowUpRight size={17}/></a><small>Предварительная заявка, не оплата. Цену и доставку подтвердит менеджер.</small></div></div>
       </section>
 
       <section className="intro" id="about"><div className="section-kicker">01 — НАШ ПОДХОД</div><div className="intro-content"><h2>Не просто цветы.<br/><i>Впечатление.</i></h2><div><p>У каждого повода свой оттенок, у каждого чувства — своя форма. Мы собираем композиции, в которых важна каждая деталь: от первого взгляда до момента вручения.</p><a className="under-link" href={telegram} target="_blank" rel="noreferrer">Расскажите, что задумали <ArrowUpRight size={16}/></a></div></div></section>
