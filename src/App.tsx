@@ -1,0 +1,67 @@
+import { useMemo, useState } from 'react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Flower2, Heart, Instagram, Menu, Minus, Plus, ShoppingBag, Sparkles, X } from 'lucide-react'
+
+type Product = { id: number; name: string; note: string; category: string; image: string; tag?: string }
+const products: Product[] = [
+  { id: 1, name: 'Тихая роскошь', note: 'Нежная палитра · авторская сборка', category: 'Авторские', tag: 'Бестселлер', image: 'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=900&q=85' },
+  { id: 2, name: 'Розовый шёлк', note: 'Пудровые оттенки · воздушный объём', category: 'Розы', image: 'https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=900&q=85' },
+  { id: 3, name: 'В самое сердце', note: 'Выразительный букет · яркий акцент', category: 'Авторские', tag: 'Выбор флориста', image: 'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=900&q=85' },
+  { id: 4, name: 'Белая история', note: 'Молочная гамма · деликатная фактура', category: 'Композиции', image: 'https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=900&q=85' },
+  { id: 5, name: 'Цветочное настроение', note: 'Сезонные цветы · свободная форма', category: 'Авторские', image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85' },
+  { id: 6, name: 'Нежность в деталях', note: 'Лёгкая композиция · пастельные тона', category: 'Композиции', image: 'https://images.unsplash.com/photo-1455659817273-f96807779a8a?auto=format&fit=crop&w=900&q=85' },
+]
+const filters = ['Все', 'Авторские', 'Розы', 'Композиции']
+
+export default function App() {
+  const [filter, setFilter] = useState('Все')
+  const [cart, setCart] = useState<number[]>([])
+  const [cartOpen, setCartOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [selected, setSelected] = useState<Product | null>(null)
+  const [sent, setSent] = useState(false)
+  const visible = useMemo(() => filter === 'Все' ? products : products.filter(p => p.category === filter), [filter])
+  const add = (id: number) => { setCart(v => [...v, id]); setSelected(null); setCartOpen(true) }
+  const remove = (id: number) => setCart(v => { const i = v.indexOf(id); return i < 0 ? v : [...v.slice(0, i), ...v.slice(i + 1)] })
+  const cartItems = products.filter(p => cart.includes(p.id)).map(p => ({ ...p, count: cart.filter(id => id === p.id).length }))
+  const orderText = encodeURIComponent('Здравствуйте! Хочу оформить заказ в SHEVA FLOWER.\n' + cartItems.map(p => p.name + ' — ' + p.count + ' шт.').join('\n') + '\nПодскажите, пожалуйста, стоимость и варианты доставки.')
+  const telegram = 'https://t.me/sheva_flower007'
+
+  return <div className="site">
+    <div className="topline">СИМФЕРОПОЛЬ · ДОСТАВКА ПО КРЫМУ <span>Цветы, которые говорят за вас</span></div>
+    <header className="header">
+      <button className="icon-btn mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Открыть меню">{menuOpen ? <X/> : <Menu/>}</button>
+      <a className="brand" href="#home"><span className="brand-mark"><Flower2 size={21}/></span><span>SHEVA<small>FLOWER</small></span></a>
+      <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
+        <a href="#catalog" onClick={() => setMenuOpen(false)}>Каталог</a><a href="#about" onClick={() => setMenuOpen(false)}>О нас</a><a href="#delivery" onClick={() => setMenuOpen(false)}>Доставка</a><a href="#contacts" onClick={() => setMenuOpen(false)}>Контакты</a>
+      </nav>
+      <button className="cart-button" onClick={() => setCartOpen(true)}><ShoppingBag size={17}/><span>Корзина</span><b>{cart.length}</b></button>
+    </header>
+
+    <main>
+      <section className="hero" id="home">
+        <div className="hero-copy"><div className="eyebrow"><span/> FLOWER BOUTIQUE · CRIMEA</div><h1>Красота,<br/>которую <i>чувствуют.</i></h1><p>Создаём букеты с настроением — для важных слов, тёплых встреч и моментов, которые хочется сохранить.</p><div className="hero-actions"><a className="button dark" href="#catalog">Выбрать букет <ArrowUpRight size={17}/></a><a className="text-link" href="#about">Познакомиться <ArrowDown size={15}/></a></div><div className="hero-note"><span className="note-line"/>СОЗДАНО С ЛЮБОВЬЮ К ДЕТАЛЯМ</div></div>
+        <div className="hero-visual"><div className="hero-image"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1400&q=90" alt="Нежный авторский букет цветов"/></div><div className="hero-stamp"><span>FLOWERS</span><Flower2 size={25}/><span>WITH LOVE</span></div><div className="image-caption">01 / THE ART OF FLOWERS</div></div>
+        <div className="hero-index">S · F <span>EST. WITH LOVE</span></div>
+      </section>
+
+      <section className="intro" id="about"><div className="section-kicker">01 — НАШ ПОДХОД</div><div className="intro-content"><h2>Не просто цветы.<br/><i>Впечатление.</i></h2><div><p>У каждого повода свой оттенок, у каждого чувства — своя форма. Мы собираем композиции, в которых важна каждая деталь: от первого взгляда до момента вручения.</p><a className="under-link" href={telegram} target="_blank" rel="noreferrer">Расскажите, что задумали <ArrowUpRight size={16}/></a></div></div></section>
+
+      <section className="catalog section-pad" id="catalog"><div className="catalog-head"><div><div className="section-kicker">02 — ИЗБРАННОЕ</div><h2>Цветочная <i>галерея</i></h2></div><p>Каждый букет — отдельная история.<br/>Найдите ту, что хочется рассказать.</p></div>
+        <div className="filters">{filters.map(f => <button key={f} className={filter === f ? 'filter active' : 'filter'} onClick={() => setFilter(f)}>{f}</button>)}</div>
+        <div className="product-grid">{visible.map((p, i) => <article className="product" key={p.id}><button className="product-image" onClick={() => setSelected(p)}><img src={p.image} alt={p.name}/>{p.tag && <span className="product-tag">{p.tag}</span>}<span className="quick-view">Подробнее <ArrowUpRight size={15}/></span></button><div className="product-meta"><div><h3>{p.name}</h3><p>{p.note}</p></div><button className="add-btn" aria-label={'Добавить '+p.name} onClick={() => add(p.id)}><Plus size={19}/></button></div><div className="product-number">0{i + 1} / SHEVA SELECTION</div></article>)}</div>
+        <div className="catalog-foot"><span>НЕ НАШЛИ ТО, ЧТО ИСКАЛИ?</span><a href={telegram} target="_blank" rel="noreferrer">Создадим букет по вашему настроению <ArrowUpRight size={16}/></a></div>
+      </section>
+
+      <section className="quote-band"><div className="quote-image"><img src="https://images.unsplash.com/photo-1494625927555-6ec4433b1571?auto=format&fit=crop&w=1100&q=85" alt="Цветы в мягком естественном свете"/></div><div className="quote-copy"><div className="section-kicker">03 — ЭМОЦИЯ В КАЖДОМ ЦВЕТКЕ</div><h2>«Иногда один<br/>букет говорит<br/><i>больше слов.»</i></h2><p>День рождения, признание, благодарность или просто желание порадовать. Повод не обязателен.</p><a className="button light" href={telegram} target="_blank" rel="noreferrer">Обсудить мой букет <ArrowUpRight size={17}/></a></div></section>
+
+      <section className="delivery section-pad" id="delivery"><div className="section-kicker">04 — ПРОСТО И УДОБНО</div><div className="delivery-grid"><div><h2>От нашей мастерской<br/><i>до вашей истории.</i></h2><p>Мы находимся в Симферополе и принимаем заказы с доставкой по Крыму. Детали, сроки и возможность доставки в ваш город уточним при оформлении.</p><a className="under-link" href={telegram} target="_blank" rel="noreferrer">Уточнить доставку <ArrowUpRight size={16}/></a></div><div className="steps"><div className="step"><b>01</b><div><h3>Выбираете настроение</h3><p>Из каталога или рассказываете свою идею.</p></div></div><div className="step"><b>02</b><div><h3>Согласуем детали</h3><p>Обсуждаем состав, бюджет и удобное время.</p></div></div><div className="step"><b>03</b><div><h3>Дарите эмоции</h3><p>Подготавливаем букет и организуем доставку.</p></div></div></div></div></section>
+
+      <section className="contact" id="contacts"><div className="contact-flower"><Flower2 size={42} strokeWidth={1}/></div><div className="section-kicker">05 — БУДЕМ НА СВЯЗИ</div><h2>У цветов есть<br/><i>свой язык.</i></h2><p>Поможем подобрать тот самый букет.</p><a className="button light" href={telegram} target="_blank" rel="noreferrer">Написать нам <ArrowUpRight size={17}/></a><div className="contact-social"><a href="https://www.instagram.com/sheva_flower_shop_82/" target="_blank" rel="noreferrer"><Instagram size={17}/> Instagram</a><a href={telegram} target="_blank" rel="noreferrer">Telegram <ArrowUpRight size={15}/></a></div></section>
+    </main>
+
+    <footer className="footer"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Flower2 size={20}/></span><span>SHEVA<small>FLOWER</small></span></a><span>СИМФЕРОПОЛЬ · КРЫМ</span><span>© SHEVA FLOWER 2026</span><a href="#home">НАВЕРХ ↑</a></footer>
+
+    {cartOpen && <div className="overlay" onClick={() => setCartOpen(false)}><aside className="drawer" onClick={e => e.stopPropagation()}><div className="drawer-head"><div><span className="section-kicker">ВАШ ВЫБОР</span><h2>Корзина <i>({cart.length})</i></h2></div><button className="icon-btn" onClick={() => setCartOpen(false)}><X/></button></div>{cartItems.length ? <><div className="cart-list">{cartItems.map(p => <div className="cart-row" key={p.id}><img src={p.image} alt=""/><div className="cart-info"><h3>{p.name}</h3><span>{p.note}</span><div className="quantity"><button onClick={() => remove(p.id)}><Minus size={13}/></button><b>{p.count}</b><button onClick={() => add(p.id)}><Plus size={13}/></button></div></div><button className="remove" onClick={() => setCart(v => v.filter(id => id !== p.id))}><X size={15}/></button></div>)}</div><div className="drawer-bottom"><p>Стоимость и наличие подтвердим в сообщении — ассортимент и цены уточняются.</p><a className="button dark full" href={telegram+'?text='+orderText} target="_blank" rel="noreferrer" onClick={() => setSent(true)}>Продолжить в Telegram <ArrowUpRight size={17}/></a><span className="secure-note"><Check size={13}/> Заказ подтверждается менеджером</span></div></> : <div className="empty-cart"><ShoppingBag size={32} strokeWidth={1}/><h3>Пока здесь пусто</h3><p>Добавьте букет, который вам понравился.</p><button className="button dark" onClick={() => setCartOpen(false)}>Перейти в каталог <ArrowRight size={16}/></button></div>}</aside></div>}
+    {selected && <div className="overlay modal-overlay" onClick={() => setSelected(null)}><div className="product-modal" onClick={e => e.stopPropagation()}><button className="modal-close icon-btn" onClick={() => setSelected(null)}><X/></button><img src={selected.image} alt={selected.name}/><div className="modal-copy"><span className="section-kicker">SHEVA FLOWER · SELECTION</span><h2>{selected.name}</h2><p>{selected.note}. Напишите нам, чтобы уточнить состав, размер и стоимость букета.</p><button className="button dark full" onClick={() => add(selected.id)}>Добавить в корзину <Plus size={17}/></button></div></div></div>}
+  </div>
+}
