@@ -322,3 +322,74 @@ button:focus-visible,a:focus-visible{outline:2px solid #a96a72;outline-offset:4p
 @media(prefers-reduced-motion:reduce){
  .cart-float{transition:none}
 }
+
+
+/* SHEVA FLOWER — floating liquid-glass navigation */
+:root{--dock-height:76px}
+body{padding-bottom:calc(var(--dock-height) + 38px + env(safe-area-inset-bottom))}
+.header{
+  height:68px;display:flex;align-items:center;justify-content:space-between;
+  padding-inline:clamp(22px,5vw,76px);background:rgba(250,247,243,.86);
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  border-bottom:1px solid rgba(111,73,76,.10);box-shadow:0 4px 22px rgba(48,27,30,.045)
+}
+.header-note{font-size:9px;letter-spacing:2px;color:#987f7e}
+.header-note i{font-style:normal;color:#b47c80;padding:0 5px}
+.header-phone{font-size:11px;font-weight:600;letter-spacing:.3px;color:#572630}
+.glass-dock{
+  position:fixed;z-index:40;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);width:min(590px,calc(100% - 34px));min-height:72px;
+  padding:8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:4px;
+  border:1px solid rgba(255,255,255,.82);border-radius:26px;
+  background:rgba(255,250,247,.72);
+  -webkit-backdrop-filter:blur(30px) saturate(190%);
+  backdrop-filter:blur(30px) saturate(190%);
+  box-shadow:0 14px 42px rgba(54,27,32,.16),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(120,76,80,.08)
+}
+.glass-dock:before{
+  content:"";position:absolute;inset:1px;border-radius:25px;pointer-events:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,0) 48%,rgba(215,185,180,.12))
+}
+.dock-item{
+  position:relative;z-index:1;min-width:0;min-height:54px;padding:6px 3px;
+  border:0;border-radius:18px;background:transparent;color:#806d6e;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  text-decoration:none;font-size:9px;font-weight:600;letter-spacing:.1px;
+  transition:background .22s ease,color .22s ease,transform .22s ease;
+  -webkit-tap-highlight-color:transparent
+}
+.dock-item svg{stroke-width:1.75;flex-shrink:0}
+.dock-item span:last-child{white-space:nowrap}
+.dock-item.active{
+  color:#fff9f5;background:linear-gradient(145deg,#70404a,#4e252e);
+  box-shadow:0 5px 13px rgba(78,37,46,.22),inset 0 1px 0 rgba(255,255,255,.2)
+}
+.dock-item:not(.active):hover{background:rgba(112,64,74,.09);color:#572630}
+.dock-item:active{transform:scale(.96)}
+.dock-cart-icon{position:relative;display:grid;place-items:center}
+.dock-cart-icon b{
+  position:absolute;right:-10px;top:-7px;min-width:16px;height:16px;padding:0 4px;
+  border-radius:20px;display:grid;place-items:center;background:#bd7e80;color:white;
+  border:1.5px solid rgba(255,250,247,.9);font-size:8px;line-height:1
+}
+.cart-float{display:none!important}
+button:focus-visible,a:focus-visible{outline:2px solid #a96a72;outline-offset:3px}
+@media(max-width:650px){
+ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+ .header{height:60px;padding-inline:18px;justify-content:center}
+ .header .brand{margin:0;justify-self:auto}
+ .header-note{display:none}
+ .header-phone{display:none}
+ .glass-dock{
+   width:calc(100% - 22px);min-height:68px;padding:6px;gap:2px;
+   bottom:calc(9px + env(safe-area-inset-bottom));border-radius:23px
+ }
+ .glass-dock:before{border-radius:22px}
+ .dock-item{min-height:54px;gap:4px;border-radius:16px;font-size:8px;padding:5px 1px}
+ .dock-item svg{width:18px;height:18px}
+ .dock-item span:last-child{font-size:8px}
+ .dock-item.active{box-shadow:0 4px 11px rgba(78,37,46,.18),inset 0 1px 0 rgba(255,255,255,.2)}
+}
+@media(prefers-reduced-motion:reduce){
+ .dock-item{transition:none}
+}
