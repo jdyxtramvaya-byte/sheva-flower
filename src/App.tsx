@@ -91,6 +91,7 @@ export default function App() {
     <nav className="glass-dock" aria-label="Основная навигация">
       <a className={activeTab === 'home' ? 'dock-item active' : 'dock-item'} href="#home" onClick={() => setActiveTab('home')}><House size={19}/><span>Главная</span></a>
       <a className={activeTab === 'catalog' ? 'dock-item active' : 'dock-item'} href="#catalog" onClick={() => setActiveTab('catalog')}><Flower2 size={19}/><span>Каталог</span></a>
+      <a className={activeTab === 'builder' ? 'dock-item active' : 'dock-item'} href="#builder" onClick={() => setActiveTab('builder')}><Sparkles size={19}/><span>Сборка</span></a>
       <a className={activeTab === 'delivery' ? 'dock-item active' : 'dock-item'} href="#delivery" onClick={() => setActiveTab('delivery')}><Truck size={19}/><span>Доставка</span></a>
       <a className={activeTab === 'contacts' ? 'dock-item active' : 'dock-item'} href="#contacts" onClick={() => setActiveTab('contacts')}><MessageCircle size={19}/><span>Связь</span></a>
       <button className="dock-item dock-cart" onClick={() => {setActiveTab('cart');setCartOpen(true)}} aria-label={`Корзина, товаров: ${cart.length}`}><span className="dock-cart-icon"><ShoppingBag size={19}/><b>{cart.length}</b></span><span>Корзина</span></button>
