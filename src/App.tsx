@@ -29,7 +29,8 @@ export default function App() {
       setActiveTab(['home', 'catalog', 'builder', 'delivery', 'contacts', 'cart', 'product'].includes(route) ? route : 'home')
     }
     window.addEventListener('hashchange', syncRoute)
-    return () => window.removeEventListener('hashchange', syncRoute)
+    window.addEventListener('popstate', syncRoute)
+    return () => { window.removeEventListener('hashchange', syncRoute); window.removeEventListener('popstate', syncRoute) }
   }, [])
   const navigate = (page: string) => {
     setActiveTab(page)
@@ -122,7 +123,7 @@ export default function App() {
       <section className="contact" id="contacts"><div className="contact-flower"><Flower2 size={42} strokeWidth={1}/></div><div className="section-kicker">05 — БУДЕМ НА СВЯЗИ</div><h2>У цветов есть<br/><i>свой язык.</i></h2><p>Поможем подобрать тот самый букет.</p><a className="button light" href={telegram} target="_blank" rel="noreferrer">Написать нам <ArrowUpRight size={17}/></a><div className="contact-details"><a href="tel:+79880999909">+7 (988) 099-99-09</a><span>Симферополь · ул. Бор Чокрак, 5</span></div><div className="contact-social"><a href={instagram} target="_blank" rel="noreferrer"><Instagram size={17}/> Instagram</a><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={15}/></a><a href={taplink} target="_blank" rel="noreferrer">Все контакты <ArrowUpRight size={15}/></a><a href={priceChannel} target="_blank" rel="noreferrer">Каталог и цены в Telegram <ArrowUpRight size={15}/></a><a href={map} target="_blank" rel="noreferrer">Яндекс Карты <ArrowUpRight size={15}/></a></div></section>
     </main>
 
-    <footer className="footer"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Flower2 size={20}/></span><span>SHEVA<small>FLOWER</small></span></a><span>СИМФЕРОПОЛЬ · КРЫМ</span><span>© SHEVA FLOWER 2026</span><a href="#/home" onClick={() => navigate('home')}>НАВЕРХ ↑</a></footer>
+    <footer className="footer"><a className="brand footer-brand" href="#/home" onClick={() => navigate('home')}><span className="brand-mark"><Flower2 size={20}/></span><span>SHEVA<small>FLOWER</small></span></a><span>СИМФЕРОПОЛЬ · КРЫМ</span><span>© SHEVA FLOWER 2026</span><a href="#/home" onClick={() => navigate('home')}>НАВЕРХ ↑</a></footer>
     <nav className="glass-dock" aria-label="Основная навигация">
       <a className={activeTab === 'home' ? 'dock-item active' : 'dock-item'} href="#/home" onClick={() => navigate('home')}><House size={19}/><span>Главная</span></a>
       <a className={activeTab === 'catalog' ? 'dock-item active' : 'dock-item'} href="#/catalog" onClick={() => navigate('catalog')}><Flower2 size={19}/><span>Каталог</span></a>
