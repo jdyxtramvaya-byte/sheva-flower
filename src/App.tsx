@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Flower2, Heart, Instagram, Minus, Plus, ShoppingBag, Sparkles, X, House, MessageCircle } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Flower2, Heart, Instagram, Minus, Plus, ShoppingBag, Sparkles, X, House, MessageCircle, Truck } from 'lucide-react'
 
 type Product = { id: number; name: string; note: string; category: string; image: string; tag?: string }
 const products: Product[] = [
@@ -92,7 +92,7 @@ export default function App() {
 
       <section className="catalog section-pad" id="catalog"><div className="catalog-head"><div><div className="section-kicker">02 — ИЗБРАННОЕ</div><h2>Букеты с <i>характером</i></h2></div><p>Каждый букет — отдельная история.<br/>Найдите ту, что хочется рассказать.</p></div>
         <div className="filters">{filters.map(f => <button key={f} className={filter === f ? 'filter active' : 'filter'} onClick={() => setFilter(f)}>{f}</button>)}</div>
-        <div className="product-grid">{visible.map((p, i) => <article className="product" key={p.id}><button className="product-image" onClick={() => setSelected(p)}><img src={p.image} alt={p.name}/>{p.tag && <span className="product-tag">{p.tag}</span>}<span className="quick-view">Подробнее <ArrowUpRight size={15}/></span></button><div className="product-meta"><div><h3>{p.name}</h3><p>{p.note}</p></div><button className="add-btn" aria-label={'Добавить '+p.name} onClick={() => add(p.id)}><Plus size={19}/></button></div><div className="product-number">0{i + 1} / SHEVA SELECTION</div></article>)}</div>
+        <div className="product-grid">{visible.map((p, i) => <article className="product" key={p.id}><button className="product-image" onClick={() => setSelected(p)}><img src={p.image} alt={p.name}/><span className="product-image-index">0{i + 1}</span>{p.tag && <span className="product-tag">{p.tag}</span>}<span className="quick-view">Открыть букет <ArrowUpRight size={15}/></span></button><div className="product-meta"><div className="product-copy"><h3>{p.name}</h3><p>{p.note}</p><div className="product-price">Стоимость <strong>Уточняется</strong></div></div><button className="add-btn" aria-label={'Добавить '+p.name} onClick={() => add(p.id)}><ArrowUpRight size={18}/></button></div><div className="product-number">SHEVA FLOWER <span>·</span> авторская флористика</div></article>)}</div>
         <div className="catalog-foot"><span>НЕ НАШЛИ ТО, ЧТО ИСКАЛИ?</span><a href={telegram} target="_blank" rel="noreferrer">Создадим букет по вашему настроению <ArrowUpRight size={16}/></a></div>
       </section>
 
@@ -108,6 +108,7 @@ export default function App() {
       <a className={activeTab === 'home' ? 'dock-item active' : 'dock-item'} href="#home" onClick={() => setActiveTab('home')}><House size={19}/><span>Главная</span></a>
       <a className={activeTab === 'catalog' ? 'dock-item active' : 'dock-item'} href="#catalog" onClick={() => setActiveTab('catalog')}><Flower2 size={19}/><span>Каталог</span></a>
       <button className="dock-item dock-build" type="button" onClick={() => {setActiveTab('builder');setBuilderOpen(true)}} aria-label="Открыть сборку букета"><span className="dock-build-icon"><Sparkles size={22}/></span><span>Сборка</span></button>
+      <a className={activeTab === 'delivery' ? 'dock-item active' : 'dock-item'} href="#delivery" onClick={() => setActiveTab('delivery')}><Truck size={19}/><span>Доставка</span></a>
       <a className={activeTab === 'contacts' ? 'dock-item active' : 'dock-item'} href="#contacts" onClick={() => setActiveTab('contacts')}><MessageCircle size={19}/><span>Связь</span></a>
       <button className={activeTab === 'cart' ? 'dock-item dock-cart active' : 'dock-item dock-cart'} onClick={() => {setActiveTab('cart');setCartOpen(true)}} aria-label={`Корзина, товаров: ${cart.length}`}><span className="dock-cart-icon"><ShoppingBag size={19}/><b>{cart.length}</b></span><span>Корзина</span></button>
     </nav>
