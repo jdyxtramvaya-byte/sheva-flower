@@ -15,12 +15,12 @@ const filters = ['Все', 'Авторские', 'Розы', 'Композици
 export default function App() {
   const [filter, setFilter] = useState('Все')
   const [cart, setCart] = useState<number[]>([])
-  const [cartOpen, setCartOpen] = useState(false)
+  const [cartOpen, setCartOpen] = useState(() => window.location.hash === '#/cart')
   const [activeTab, setActiveTab] = useState(() => {
     const route = window.location.hash.replace('#/', '')
     return ['home', 'catalog', 'builder', 'delivery', 'contacts', 'cart', 'product'].includes(route) ? route : 'home'
   })
-  const [builderOpen, setBuilderOpen] = useState(false)
+  const [builderOpen, setBuilderOpen] = useState(() => window.location.hash === '#/builder')
   const [selected, setSelected] = useState<Product | null>(null)
   const [sent, setSent] = useState(false)
   useEffect(() => {
@@ -124,7 +124,7 @@ export default function App() {
 
     <footer className="footer"><a className="brand footer-brand" href="#home"><span className="brand-mark"><Flower2 size={20}/></span><span>SHEVA<small>FLOWER</small></span></a><span>СИМФЕРОПОЛЬ · КРЫМ</span><span>© SHEVA FLOWER 2026</span><a href="#/home" onClick={() => navigate('home')}>НАВЕРХ ↑</a></footer>
     <nav className="glass-dock" aria-label="Основная навигация">
-      <a className={activeTab === 'home' ? 'dock-item active' : 'dock-item'} href="#home" onClick={() => setActiveTab('home')}><House size={19}/><span>Главная</span></a>
+      <a className={activeTab === 'home' ? 'dock-item active' : 'dock-item'} href="#/home" onClick={() => navigate('home')}><House size={19}/><span>Главная</span></a>
       <a className={activeTab === 'catalog' ? 'dock-item active' : 'dock-item'} href="#/catalog" onClick={() => navigate('catalog')}><Flower2 size={19}/><span>Каталог</span></a>
       <button className="dock-item dock-build" type="button" onClick={() => navigate('builder')} aria-label="Открыть сборку букета"><span className="dock-build-icon"><Sparkles size={22}/></span><span>Сборка</span></button>
       <a className={activeTab === 'delivery' ? 'dock-item active' : 'dock-item'} href="#/delivery" onClick={() => navigate('delivery')}><Truck size={19}/><span>Доставка</span></a>
