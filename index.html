@@ -18,11 +18,35 @@
   </head>
   <body>
     <div id="root">
-      <div class="boot-screen">
+      <div class="boot-screen" id="boot-screen">
         <strong>SHEVA FLOWER</strong>
-        <span>Загружаем цветочную галерею…</span>
+        <span id="boot-status">Загружаем цветочную галерею…</span>
       </div>
     </div>
+    <script>
+      (() => {
+        const showBootError = (message) => {
+          const status = document.getElementById('boot-status');
+          if (!status) return;
+          status.textContent = 'Ошибка запуска сайта: ' + message;
+          status.style.color = '#f0a6a6';
+          status.style.maxWidth = 'min(90vw, 560px)';
+          status.style.overflowWrap = 'anywhere';
+        };
+        window.addEventListener('error', (event) => {
+          const target = event.target;
+          if (target instanceof HTMLScriptElement) {
+            showBootError('не загрузился JavaScript: ' + (target.src || 'неизвестный адрес'));
+          } else if (event.message) {
+            showBootError(event.message);
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', (event) => {
+          const reason = event.reason;
+          showBootError(reason && reason.message ? reason.message : String(reason));
+        });
+      })();
+    </script>
     <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>
