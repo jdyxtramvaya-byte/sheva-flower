@@ -861,3 +861,66 @@ html{scroll-padding-top:76px}body{background:var(--paper);padding-bottom:88px}
 @media(prefers-reduced-motion:reduce){
   .product-image img{transition:none}
 }
+
+
+/* Mobile boutique refinement — compact atelier + sculpted central action */
+@media(max-width:760px){
+  body{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+  .builder-section{margin:0;padding:24px 17px 30px;background:#302322}
+  .builder-teaser{position:relative;display:grid;grid-template-columns:1fr .82fr;gap:14px;align-items:center;min-height:228px;padding:23px 17px;border:1px solid rgba(242,218,204,.16);border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#3b2929,#241b1b);box-shadow:0 18px 42px rgba(0,0,0,.2)}
+  .builder-teaser-copy{position:relative;z-index:1}
+  .builder-teaser .section-kicker{font-size:7px;letter-spacing:1.5px;color:#d0a49a}
+  .builder-teaser h2{font:400 clamp(25px,7vw,34px)/1.08 var(--serif);letter-spacing:-.8px;color:#fff4ec;margin:12px 0 9px}
+  .builder-teaser h2 i{color:#d8aaa0;font-weight:400}
+  .builder-teaser p{font-size:9px;line-height:1.6;color:#c9b5ac;margin:0 0 15px;max-width:210px}
+  .builder-launch{display:inline-flex;align-items:center;gap:8px;min-height:37px;padding:0 13px;border:1px solid rgba(240,213,201,.4);border-radius:24px;background:#ead1c5;color:#352426;font-size:9px}
+  .builder-teaser-image{height:178px;position:relative;border-radius:13px;overflow:hidden;transform:rotate(2deg);box-shadow:0 12px 25px rgba(0,0,0,.25)}
+  .builder-teaser-image:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(24,15,15,.45))}
+  .builder-teaser-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.78)}
+  .builder-teaser-image span{position:absolute;z-index:1;bottom:10px;left:9px;color:#fff4ec;font-size:6px;letter-spacing:1.2px}
+  .builder-teaser-index{position:absolute;right:17px;bottom:9px;font-size:6px;letter-spacing:1.4px;color:#bba39a}
+  .builder-teaser-index i{color:#d7a99d;font-style:normal;padding:0 4px}
+  .builder-overlay{z-index:70;justify-content:center;align-items:flex-end;padding:0}
+  .builder-panel{width:100%;max-height:92svh;overflow-y:auto;overscroll-behavior:contain;padding:20px 17px calc(28px + env(safe-area-inset-bottom));border:1px solid rgba(245,224,211,.16);border-bottom:0;border-radius:24px 24px 0 0;background:#292120;color:#f4e9e1;box-shadow:0 -20px 70px rgba(0,0,0,.35);animation:builderRise .28s cubic-bezier(.2,.8,.2,1)}
+  .builder-panel-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:17px;margin-bottom:18px;border-bottom:1px solid rgba(241,220,207,.14)}
+  .builder-panel-head .section-kicker{font-size:7px;letter-spacing:1.7px;color:#c69d92}
+  .builder-panel-head h2{font:400 27px/1.1 var(--serif);color:#f5ebe3;margin:8px 0 0}
+  .builder-panel-head h2 i{color:#d6aaa0;font-weight:400}
+  .builder-panel .icon-btn{color:#f2e5dc}
+  .builder-panel .builder-heading{margin:0 0 17px}
+  .builder-panel .builder-heading h2{font-size:31px}
+  .builder-panel .builder-heading>p{font-size:9px;margin-top:8px}
+  .builder-panel .builder-layout{display:flex;flex-direction:column;gap:10px}
+  .builder-panel .bouquet-preview{order:0;padding:9px;border-radius:15px}
+  .builder-panel .bouquet-photo{min-height:205px;height:205px}
+  .builder-panel .bouquet-photo-caption strong{font-size:23px}
+  .builder-panel .preview-details{padding:10px 1px 8px}
+  .builder-panel .preview-price{padding-top:9px}
+  .builder-panel .builder-controls{order:1;padding:12px 13px;border-radius:14px}
+  .builder-panel .builder-step{padding:11px 0}
+  .builder-panel .builder-step h3{font-size:14px;margin-bottom:9px}
+  .builder-panel .builder-choice{min-height:34px;padding:7px 9px;font-size:8px}
+  .builder-panel .builder-extras{padding:11px 0 2px}
+  .builder-panel .builder-order{padding:18px 0 0;gap:10px}
+  .builder-panel .builder-order-title h3{font-size:25px;margin:8px 0 5px}
+  .builder-panel .builder-order-title p{font-size:9px}
+  .builder-panel .builder-form{grid-template-columns:1fr 1fr;gap:7px}
+  .builder-panel .builder-form input{min-height:42px;padding:10px;font-size:9px}
+  .builder-panel .builder-form textarea{grid-column:1/-1;min-height:60px;font-size:9px}
+  .builder-panel .builder-form .button{grid-column:1/-1;min-height:45px}
+  .builder-panel .builder-form small{grid-column:1/-1}
+  .glass-dock{width:calc(100% - 28px);min-height:66px;padding:5px 7px;gap:3px;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:23px;background:rgba(38,28,28,.82);border:1px solid rgba(255,239,228,.2);box-shadow:0 13px 38px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.13);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%)}
+  .glass-dock:before{border-radius:22px}
+  .dock-item{min-height:52px;gap:3px;color:#cdb9b0;border-radius:15px;font-size:7px}
+  .dock-item svg{width:17px;height:17px}
+  .dock-item span:last-child{font-size:7px}
+  .dock-item.active:not(.dock-build){background:rgba(235,205,190,.13);color:#fff3ea}
+  .dock-build{position:relative;transform:translateY(-13px);min-height:66px;gap:2px;color:#f4d8cd!important;background:transparent!important;box-shadow:none!important}
+  .dock-build-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:17px;color:#382528;background:linear-gradient(145deg,#f4ddd2,#d5a89e);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.75)}
+  .dock-build>span:last-child{font-size:7px;letter-spacing:.3px;color:#f2d9cf}
+  .dock-cart{color:#e9c9bd}
+  .dock-cart.active{background:rgba(235,205,190,.13)}
+}
+@keyframes builderRise{from{transform:translateY(35px);opacity:.6}to{transform:none;opacity:1}}
+@media(max-width:380px){.builder-teaser{grid-template-columns:1fr .7fr;padding:19px 13px;min-height:210px}.builder-teaser-image{height:158px}.builder-teaser h2{font-size:27px}.dock-build-icon{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.builder-panel{animation:none}}
