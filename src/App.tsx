@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Flower2, Heart, Instagram, Minus, Plus, ShoppingBag, Sparkles, X, House, Truck, MessageCircle } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Flower2, Heart, Instagram, Minus, Plus, ShoppingBag, Sparkles, X, House, MessageCircle } from 'lucide-react'
 
 type Product = { id: number; name: string; note: string; category: string; image: string; tag?: string }
 const products: Product[] = [
@@ -17,6 +17,7 @@ export default function App() {
   const [cart, setCart] = useState<number[]>([])
   const [cartOpen, setCartOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('home')
+  const [builderOpen, setBuilderOpen] = useState(false)
   const [selected, setSelected] = useState<Product | null>(null)
   const [sent, setSent] = useState(false)
   const [builderFlower,setBuilderFlower]=useState('Розы')
@@ -61,7 +62,21 @@ export default function App() {
 
 
       <section className="builder-section" id="builder">
-        <div className="builder-heading"><div><div className="section-kicker">СОЗДАЙТЕ СВОЮ КОМПОЗИЦИЮ</div><h2>Соберите букет<br/><i>своими руками.</i></h2></div><p>Выберите цветы, настроение и детали. Флорист уточнит наличие и рассчитает итоговую стоимость.</p></div>
+        <div className="builder-teaser">
+          <div className="builder-teaser-copy">
+            <span className="section-kicker">SHEVA FLOWER · ATELIER</span>
+            <h2>Букет, который<br/><i>начинается с вас.</i></h2>
+            <p>Выберите цветы, оттенок и детали — мы соберём композицию под ваше настроение.</p>
+            <button className="builder-launch" type="button" onClick={() => setBuilderOpen(true)}>Создать свой букет <ArrowUpRight size={17}/></button>
+          </div>
+          <div className="builder-teaser-image"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=85" alt="Авторский букет для вдохновения"/><span>YOUR FLOWER STORY</span></div>
+          <div className="builder-teaser-index">01 <i>—</i> PERSONAL ATELIER</div>
+        </div>
+      </section>
+      {builderOpen && <div className="overlay builder-overlay" onClick={() => setBuilderOpen(false)}>
+        <section className="builder-panel" role="dialog" aria-modal="true" aria-label="Конструктор букета" onClick={e => e.stopPropagation()}>
+          <div className="builder-panel-head"><div><span className="section-kicker">SHEVA FLOWER · ATELIER</span><h2>Создайте <i>свой букет</i></h2></div><button className="icon-btn" onClick={() => setBuilderOpen(false)} aria-label="Закрыть конструктор"><X/></button></div>
+                  <div className="builder-heading"><div><div className="section-kicker">СОЗДАЙТЕ СВОЮ КОМПОЗИЦИЮ</div><h2>Соберите букет<br/><i>своими руками.</i></h2></div><p>Выберите цветы, настроение и детали. Флорист уточнит наличие и рассчитает итоговую стоимость.</p></div>
         <div className="builder-layout"><div className="builder-controls">
           <div className="builder-step"><span>01</span><div><h3>Какие цветы?</h3><div className="builder-options">{['Розы','Тюльпаны','Пионы','Сезонный микс'].map((v,i)=><button type="button" key={v} className={builderFlower===v?'builder-choice selected':'builder-choice'} onClick={()=>setBuilderFlower(v)}><i className={'flower-dot dot-'+i}/>{v}</button>)}</div></div></div>
           <div className="builder-step"><span>02</span><div><h3>Количество стеблей</h3><div className="stem-counter"><button type="button" onClick={()=>setBuilderCount(v=>Math.max(3,v-1))}><Minus size={16}/></button><strong>{builderCount}</strong><button type="button" onClick={()=>setBuilderCount(v=>Math.min(51,v+1))}><Plus size={16}/></button><small>от 3 до 51</small></div></div></div>
@@ -70,7 +85,8 @@ export default function App() {
         </div>
         <div className="bouquet-preview"><div className="preview-top"><span>ВАША КОМПОЗИЦИЯ</span><span>LIVE PREVIEW</span></div><div className="bouquet-photo"><img src={({'Розы':'https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=1100&q=90','Тюльпаны':'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=1100&q=90','Пионы':'https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=1100&q=90','Сезонный микс':'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1100&q=90'})[builderFlower]} alt={'Пример букета: '+builderFlower}/><div className="bouquet-photo-shade"/><div className="bouquet-photo-caption"><span>ВАШ ВЫБОР</span><strong>{builderFlower}</strong><small>{builderCount} стеблей · {builderWrap.toLowerCase()}</small></div><span className="bouquet-photo-note">ВИЗУАЛЬНЫЙ ПРИМЕР</span></div><div className="preview-details"><div><strong>{builderFlower}</strong><span>{builderCount} стеблей · {builderWrap.toLowerCase()}</span></div><span>{builderCard?'С открыткой':'Без открытки'}</span></div><div className="preview-price"><span>СТОИМОСТЬ</span><strong>Уточним у флориста</strong></div></div></div>
         <div className="builder-order"><div className="builder-order-title"><span>ФИНАЛЬНЫЙ ШАГ</span><h3>Куда доставить<br/><i>ваши эмоции?</i></h3><p>Заявка откроется в Telegram уже с выбранным составом.</p></div><div className="builder-form"><input placeholder="Ваше имя" value={builderName} onChange={e=>setBuilderName(e.target.value)}/><input placeholder="Номер телефона" value={builderPhone} onChange={e=>setBuilderPhone(e.target.value)}/><input aria-label="Дата доставки" type="date" value={builderDate} onChange={e=>setBuilderDate(e.target.value)}/><input placeholder="Город и адрес доставки" value={builderAddress} onChange={e=>setBuilderAddress(e.target.value)}/><textarea placeholder="Пожелания к букету (необязательно)" value={builderWish} onChange={e=>setBuilderWish(e.target.value)}/><a className="button dark full" href={'https://t.me/sheva_flower007?text='+builderMessage} target="_blank" rel="noreferrer">Отправить заявку флористу <ArrowUpRight size={17}/></a><small>Предварительная заявка, не оплата. Цену и доставку подтвердит менеджер.</small></div></div>
-      </section>
+        </section>
+      </div>}
 
       <section className="intro" id="about"><div className="section-kicker">01 — НАШ ПОДХОД</div><div className="intro-content"><h2>Не просто цветы.<br/><i>Впечатление.</i></h2><div><p>У каждого повода свой оттенок, у каждого чувства — своя форма. Мы собираем композиции, в которых важна каждая деталь: от первого взгляда до момента вручения.</p><a className="under-link" href={telegram} target="_blank" rel="noreferrer">Расскажите, что задумали <ArrowUpRight size={16}/></a></div></div></section>
 
@@ -91,10 +107,9 @@ export default function App() {
     <nav className="glass-dock" aria-label="Основная навигация">
       <a className={activeTab === 'home' ? 'dock-item active' : 'dock-item'} href="#home" onClick={() => setActiveTab('home')}><House size={19}/><span>Главная</span></a>
       <a className={activeTab === 'catalog' ? 'dock-item active' : 'dock-item'} href="#catalog" onClick={() => setActiveTab('catalog')}><Flower2 size={19}/><span>Каталог</span></a>
-      <a className={activeTab === 'builder' ? 'dock-item active' : 'dock-item'} href="#builder" onClick={() => setActiveTab('builder')}><Sparkles size={19}/><span>Сборка</span></a>
-      <a className={activeTab === 'delivery' ? 'dock-item active' : 'dock-item'} href="#delivery" onClick={() => setActiveTab('delivery')}><Truck size={19}/><span>Доставка</span></a>
+      <button className="dock-item dock-build" type="button" onClick={() => {setActiveTab('builder');setBuilderOpen(true)}} aria-label="Открыть сборку букета"><span className="dock-build-icon"><Sparkles size={22}/></span><span>Сборка</span></button>
       <a className={activeTab === 'contacts' ? 'dock-item active' : 'dock-item'} href="#contacts" onClick={() => setActiveTab('contacts')}><MessageCircle size={19}/><span>Связь</span></a>
-      <button className="dock-item dock-cart" onClick={() => {setActiveTab('cart');setCartOpen(true)}} aria-label={`Корзина, товаров: ${cart.length}`}><span className="dock-cart-icon"><ShoppingBag size={19}/><b>{cart.length}</b></span><span>Корзина</span></button>
+      <button className={activeTab === 'cart' ? 'dock-item dock-cart active' : 'dock-item dock-cart'} onClick={() => {setActiveTab('cart');setCartOpen(true)}} aria-label={`Корзина, товаров: ${cart.length}`}><span className="dock-cart-icon"><ShoppingBag size={19}/><b>{cart.length}</b></span><span>Корзина</span></button>
     </nav>
 
     {cartOpen && <div className="overlay" onClick={() => setCartOpen(false)}><aside className="drawer" onClick={e => e.stopPropagation()}><div className="drawer-head"><div><span className="section-kicker">ВАШ ВЫБОР</span><h2>Корзина <i>({cart.length})</i></h2></div><button className="icon-btn" onClick={() => setCartOpen(false)}><X/></button></div>{cartItems.length ? <><div className="cart-list">{cartItems.map(p => <div className="cart-row" key={p.id}><img src={p.image} alt=""/><div className="cart-info"><h3>{p.name}</h3><span>{p.note}</span><div className="quantity"><button onClick={() => remove(p.id)}><Minus size={13}/></button><b>{p.count}</b><button onClick={() => add(p.id)}><Plus size={13}/></button></div></div><button className="remove" onClick={() => setCart(v => v.filter(id => id !== p.id))}><X size={15}/></button></div>)}</div><div className="drawer-bottom"><p>Стоимость и наличие подтвердим в сообщении — ассортимент и цены уточняются.</p><a className="button dark full" href={telegram+'?text='+orderText} target="_blank" rel="noreferrer" onClick={() => setSent(true)}>Продолжить в Telegram <ArrowUpRight size={17}/></a><span className="secure-note"><Check size={13}/> Заказ подтверждается менеджером</span></div></> : <div className="empty-cart"><ShoppingBag size={32} strokeWidth={1}/><h3>Пока здесь пусто</h3><p>Добавьте букет, который вам понравился.</p><button className="button dark" onClick={() => setCartOpen(false)}>Перейти в каталог <ArrowRight size={16}/></button></div>}</aside></div>}
